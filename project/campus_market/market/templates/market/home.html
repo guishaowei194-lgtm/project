@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Campus Market</title>
+</head>
+<body>
+    {% include "market/common.html" %}
+    <center>
+        <div style="max-width: 1200px; margin: 20px auto; padding: 0 20px;">
+        <form action="{% url 'home' %}" method="get" style="display: flex; gap: 10px; align-items: center;">
+            <input 
+            type="text" 
+            name="keyword" 
+            placeholder="Search product name..." 
+            style="flex: 1; padding: 12px 15px; border: 2px solid #eee; border-radius: 8px; font-size: 14px; outline: none; transition: border-color 0.3s;"
+            onfocus="this.style.borderColor='#e4393c'"
+            onblur="this.style.borderColor='#eee'"
+            >
+            <button 
+            type="submit" 
+            style="padding: 12px 20px; background-color: #e4393c; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 14px; transition: background-color 0.3s;"
+            onmouseover="this.style.backgroundColor='#d4292c'"
+            onmouseout="this.style.backgroundColor='#e4393c'"
+            >
+            <i style="margin-right: 5px;">🔍</i>Search
+            </button>
+        </form>
+        </div>
+    </center>
+    <ul style="display: flex; flex-wrap: wrap; gap: 15px; list-style: none; padding: 0;">
+    {% for item in items %}
+        <li style="width: 200px; text-align: center;">
+        <img src="{{ item.img_url }}" style="width: 180px; height: 180px; object-fit: cover; border-radius: 8px;">
+        <p>{{ item.name }}</p>
+        <p>Price:{{item.price}}</p>
+        <a href="{% url 'second_page' item.f %}" style="margin: 8px 0;">Detail</a>
+        </li>
+    {% endfor %}
+    </ul>
+    <center>
+        </table>
+        <a href="{% url 'home' pIndex|add:-1 %}{{mywhere}}">上一页</a>
+        {% for p in pagelist %}
+            {% if pIndex == p %}   
+                &nbsp;&nbsp;<a href="{% url 'home' p %}{{mywhere}}" style="color:red">{{p}}</a>&nbsp;&nbsp;
+            {% else %}
+                &nbsp;&nbsp;<a href="{% url 'home' p %}{{mywhere}}">{{p}}</a>&nbsp;&nbsp;               
+            {%endif%}
+        {% endfor %}
+        <a href="{% url 'home' pIndex|add:1 %}{{mywhere}}">下一页</a>
+    </center>
+</body>
+</html>

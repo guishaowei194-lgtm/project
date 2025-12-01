@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Purchase Successful</title>
+    <style>
+        .success-container { text-align: center; margin-top: 100px; }
+        .record-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    {% include "market/common.html" %}
+    <div class="success-container">
+        <h1>🎉 Purchase Successful!</h1>
+        <p>Order Number: {{ order_no }}</p>
+        <p>Product Name: {{ goods_name }}</p>
+        <p>Payment Amount: {{ goods_price }}元</p>
+        <p>Purchase Time: {{ order_time }}</p>
+        <a href="{% url 'record' %}" class="record-btn">View My Purchase Records</a>
+    </div>
+</body>
+</html>

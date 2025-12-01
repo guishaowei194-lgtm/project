@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purchase Records</title>
+    <style>
+        .record-container { width: 80%; margin: 50px auto; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #f5f5f5; }
+    </style>
+</head>
+<body>
+    {% include "market/common.html" %}
+    <div class="record-container">
+        <h1>My Purchase Records</h1>
+        <table>
+            <tr>
+                <th>Order Number</th>
+                <th>Product Name</th>
+                <th>Unit Price</th>
+                <th>Quantity</th>
+                <th>Order Status</th>
+                <th>Creation Time</th>
+            </tr>
+            {% for order in orders %}
+                {% for item in order.items.all %} 
+                <tr>
+                    <td>{{ order.order_id }}</td>
+                    <td>{{ item.product_name }}</td>
+                    <td>${{ item.price }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>{{ order.get_status_display }}</td> 
+                    <td>{{ order.create_time|date:"Y-m-d H:i:s" }}</td>
+                </tr>
+                {% endfor %}
+            {% empty %}
+            <tr>
+                <td colspan="6" style="text-align: center;">No purchase records yet</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>

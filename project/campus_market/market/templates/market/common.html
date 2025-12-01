@@ -1,0 +1,14 @@
+<div class="header">
+        <h1>Welcome to Campus Market 🎓</h1>
+        <a href="{% url 'home' 1 %}" class="home-link">Home page</a>
+        <br><br>
+        <div class="user-info">
+            {% if user.is_authenticated %}
+            Welcome,<a href="{% url 'mypage' %}">{{user.username}}</a>[<a href="{% url 'logout' %}">Logout</a>]
+            {% else %}
+            <a href="{% url 'login' %}">login</a>/<a href="{% url 'register' %}">register</a>
+            {% endif %}
+        </div>
+    </div>
+    <br><br>
+    <hr>

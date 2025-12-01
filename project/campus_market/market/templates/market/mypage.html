@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My</title>
+</head>
+<body>
+    {% include "market/common.html" %}
+    <div class="sidebar">
+    <ul>
+      <!-- <li><a href="#profile">My profile</a></li> -->
+      <li><a href="{% url 'record' %}">Purchase Records</a></li>
+      <li><a href="{% url 'show_cart' %}">My shopping cart</a></li>
+    </ul>
+  </div>
+  <div class="main-content">
+    <div class="profile-card">
+      <h3>User information </h3>
+      <p>Name:{{ user.username }}</p>
+    </div>
+    <div class="my-orders" id="orders">
+      <h3>My post</h3>
+      {% if my_items %}
+        <ul>
+          {% for item in my_items %}
+            <li>${{ item.title }} - {{ item.price }}</li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>No post</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+</body>
+</html>
