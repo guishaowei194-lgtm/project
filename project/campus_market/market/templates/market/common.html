@@ -1,14 +1,71 @@
-<div class="header">
-        <h1>Welcome to Campus Market 🎓</h1>
-        <a href="{% url 'home' 1 %}" class="home-link">Home page</a>
-        <br><br>
-        <div class="user-info">
-            {% if user.is_authenticated %}
-            Welcome,<a href="{% url 'mypage' %}">{{user.username}}</a>[<a href="{% url 'logout' %}">Logout</a>]
-            {% else %}
-            <a href="{% url 'login' %}">login</a>/<a href="{% url 'register' %}">register</a>
-            {% endif %}
-        </div>
+<div class="header-container">
+    <h1 class="site-title">
+        <a href="{% url 'home' %}" class="site-link">Campus Market 🛒</a>
+    </h1>
+    <div class="user-nav">
+        {% if user.is_authenticated %}
+            <span class="welcome-text">Welcome, {{ user.username }}</span>
+            <a href="{% url 'mypage' %}" class="nav-btn">My Page</a>
+            <a href="{% url 'logout' %}" class="nav-btn logout-btn">Logout</a>
+        {% else %}
+            <a href="{% url 'login' %}" class="nav-btn">Login</a>
+            <a href="{% url 'register' %}" class="nav-btn register-btn">Register</a>
+        {% endif %}
     </div>
-    <br><br>
-    <hr>
+</div>
+
+<style>
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: linear-gradient(120deg, #4361ee, #3a0ca3);
+    color: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+.site-title {
+    margin: 0;
+    font-size: 1.8rem;
+}
+.site-link {
+    color: white;
+    text-decoration: none;
+}
+.user-nav {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+.welcome-text {
+    font-size: 1rem;
+    font-weight: 500;
+}
+.nav-btn {
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    background: white;
+    color: #3a0ca3;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+.nav-btn:hover {
+    background: #f0f0f0;
+    transform: translateY(-2px);
+}
+.logout-btn {
+    background: #f72585;
+    color: white;
+}
+.logout-btn:hover {
+    background: #d90468;
+}
+.register-btn {
+    background: #4cc9f0;
+    color: white;
+}
+.register-btn:hover {
+    background: #3aabd0;
+}
+</style>

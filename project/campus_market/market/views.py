@@ -23,7 +23,7 @@ def home(request,num=1):
         mywhere="?keyword="+keyword
     else:
         list=Goods.objects.all()
-    p=Paginator(list,14)
+    p=Paginator(list,10)
     if num<1:
         num=1
     if num>p.num_pages:

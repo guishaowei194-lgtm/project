@@ -2,52 +2,231 @@
 <html>
 <head>
     <title>Campus Market</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: linear-gradient(120deg, #4361ee, #3a0ca3);
+            color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .site-title {
+            margin: 0;
+            font-size: 1.8rem;
+        }
+        .site-link {
+            color: white;
+            text-decoration: none;
+        }
+        .user-nav {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        .welcome-text {
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        .nav-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            background: white;
+            color: #3a0ca3;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        .nav-btn:hover {
+            background: #f0f0f0;
+            transform: translateY(-2px);
+        }
+        .logout-btn {
+            background: #f72585;
+            color: white;
+        }
+        .logout-btn:hover {
+            background: #d90468;
+        }
+        .register-btn {
+            background: #4cc9f0;
+            color: white;
+        }
+        .register-btn:hover {
+            background: #3aabd0;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        .search-form {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .search-input {
+            flex: 1;
+            min-width: 200px;
+            padding: 0.8rem 1rem;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .search-input:focus {
+            border-color: #4361ee;
+        }
+        .search-btn {
+            padding: 0.8rem 1.5rem;
+            background-color: #4361ee;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+        }
+        .search-btn:hover {
+            background-color: #3a0ca3;
+            transform: translateY(-2px);
+        }
+        /* 保留你的商品列表结构，仅替换样式 */
+        .product-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            list-style: none;
+            padding: 0;
+            justify-content: center;
+        }
+        .product-item {
+            width: 200px;
+            text-align: center;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+        .product-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+        .product-img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        .product-name {
+            font-size: 1.1rem;
+            margin: 0.8rem 0 0.5rem;
+            color: #333;
+        }
+        .product-price {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #4361ee;
+            margin-bottom: 0.8rem;
+        }
+        .detail-btn {
+            display: inline-block;
+            padding: 0.6rem 1.2rem;
+            background-color: #4cc9f0;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            margin: 8px 0 15px;
+            transition: background-color 0.3s;
+        }
+        .detail-btn:hover {
+            background-color: #3aabd0;
+        }
+        /* 分页样式优化 */
+        .pagination {
+            margin: 2rem 0;
+            text-align: center;
+        }
+        .page-link {
+            padding: 0.5rem 1rem;
+            margin: 0 0.3rem;
+            background: white;
+            border: 1px solid #eee;
+            border-radius: 6px;
+            text-decoration: none;
+            color: #4361ee;
+            transition: all 0.3s;
+        }
+        .page-link:hover {
+            background: #4361ee;
+            color: white;
+        }
+        .current-page {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
 </head>
 <body>
     {% include "market/common.html" %}
-    <center>
-        <div style="max-width: 1200px; margin: 20px auto; padding: 0 20px;">
-        <form action="{% url 'home' %}" method="get" style="display: flex; gap: 10px; align-items: center;">
+    <div class="container">
+        <form action="{% url 'home' %}" method="get" class="search-form">
             <input 
-            type="text" 
-            name="keyword" 
-            placeholder="Search product name..." 
-            style="flex: 1; padding: 12px 15px; border: 2px solid #eee; border-radius: 8px; font-size: 14px; outline: none; transition: border-color 0.3s;"
-            onfocus="this.style.borderColor='#e4393c'"
-            onblur="this.style.borderColor='#eee'"
+                type="text" 
+                name="keyword" 
+                placeholder="Search product name..." 
+                class="search-input"
+                onfocus="this.style.borderColor='#4361ee'"
+                onblur="this.style.borderColor='#eee'"
             >
-            <button 
-            type="submit" 
-            style="padding: 12px 20px; background-color: #e4393c; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 14px; transition: background-color 0.3s;"
-            onmouseover="this.style.backgroundColor='#d4292c'"
-            onmouseout="this.style.backgroundColor='#e4393c'"
-            >
-            <i style="margin-right: 5px;">🔍</i>Search
+            <button type="submit" class="search-btn">
+                <i>🔍</i> Search
             </button>
         </form>
-        </div>
-    </center>
-    <ul style="display: flex; flex-wrap: wrap; gap: 15px; list-style: none; padding: 0;">
-    {% for item in items %}
-        <li style="width: 200px; text-align: center;">
-        <img src="{{ item.img_url }}" style="width: 180px; height: 180px; object-fit: cover; border-radius: 8px;">
-        <p>{{ item.name }}</p>
-        <p>Price:{{item.price}}</p>
-        <a href="{% url 'second_page' item.f %}" style="margin: 8px 0;">Detail</a>
-        </li>
-    {% endfor %}
-    </ul>
-    <center>
-        </table>
-        <a href="{% url 'home' pIndex|add:-1 %}{{mywhere}}">上一页</a>
-        {% for p in pagelist %}
-            {% if pIndex == p %}   
-                &nbsp;&nbsp;<a href="{% url 'home' p %}{{mywhere}}" style="color:red">{{p}}</a>&nbsp;&nbsp;
-            {% else %}
-                &nbsp;&nbsp;<a href="{% url 'home' p %}{{mywhere}}">{{p}}</a>&nbsp;&nbsp;               
-            {%endif%}
-        {% endfor %}
-        <a href="{% url 'home' pIndex|add:1 %}{{mywhere}}">下一页</a>
-    </center>
+
+        <center>
+            <ul class="product-list">
+                {% for item in items %}
+                    <li class="product-item">
+                        <img src="{{ item.img_url }}" class="product-img">
+                        <p class="product-name">{{ item.name }}</p>
+                        <p class="product-price">Price:${{ item.price }}</p>
+                        <a href="{% url 'second_page' item.f %}" class="detail-btn">Detail</a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </center>
+
+        <center class="pagination">
+            <a href="{% url 'home' pIndex|add:-1 %}{{mywhere}}" class="page-link">上一页</a>
+            {% for p in pagelist %}
+                {% if pIndex == p %}
+                    &nbsp;&nbsp;&nbsp;<a href="{% url 'home' p %}{{mywhere}}" class="page-link current-page">{{p}}</a>&nbsp;&nbsp;&nbsp;
+                {% else %}
+                    &nbsp;&nbsp;&nbsp;<a href="{% url 'home' p %}{{mywhere}}" class="page-link">{{p}}</a>&nbsp;&nbsp;&nbsp;
+                {% endif %}
+            {% endfor %}
+            <a href="{% url 'home' pIndex|add:1 %}{{mywhere}}" class="page-link">下一页</a>
+        </center>
+    </div>
 </body>
 </html>
